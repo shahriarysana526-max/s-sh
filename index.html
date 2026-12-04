@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOKORA | فروشگاه کتاب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,sans-serif;background:#101827;color:#f5f0e6;line-height:1.9}
+header{background:#172338;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #b99b62}
+.logo{font-size:28px;font-weight:bold;color:#d7b875}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#f5f0e6;text-decoration:none}
+nav a:hover{color:#d7b875}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#172338,#30445f)}
+.hero h1{font-size:34px;color:#e4c78b;margin-bottom:12px}
+.hero p{color:#ddd}
+main{padding:35px 6%}
+.section-title{color:#e4c78b;font-size:25px;margin-bottom:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,select{background:#202e43;color:white;border:1px solid #58677c;border-radius:8px;padding:12px;font-family:inherit}
+#search{flex:1;min-width:220px}
+button{border:0;border-radius:8px;padding:10px 15px;font-family:inherit;cursor:pointer}
+.gold-btn{background:#d7b875;color:#172338;font-weight:bold}
+.dark-btn{background:#30445f;color:white}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.book{background:#1b293e;border:1px solid #34445a;border-radius:14px;padding:15px}
+.cover{height:210px;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:white;font-size:21px;font-weight:bold;background:linear-gradient(145deg,#334b68,#111b2c);border:4px solid #d7b875;margin-bottom:12px}
+.book h3{color:#f0d69e;font-size:17px}
+.author{color:#b8c2d0;font-size:13px;margin:5px 0}
+.price{color:#e4c78b;font-weight:bold;margin:8px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:12px;flex:1}
+.empty{padding:30px;text-align:center;color:#ddd;grid-column:1/-1}
+.panel{background:#1b293e;border:1px solid #34445a;border-radius:12px;padding:20px;margin-top:30px}
+footer{text-align:center;padding:25px;background:#172338;color:#b8c2d0;margin-top:40px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:#1b293e;border:1px solid #d7b875;border-radius:14px;padding:25px;max-width:500px;width:100%;max-height:85vh;overflow:auto}
+.close{float:left;background:#7d3940;color:white}
+.cart-item{padding:10px 0;border-bottom:1px solid #45536a}
+.small{font-size:13px;color:#c5cfdb}
+@media(max-width:600px){.hero h1{font-size:26px}header{justify-content:center}nav{justify-content:center}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BOOKORA</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#store">فروشگاه</a>
+<a href="#about">درباره ما</a>
+<a href="#cart">سبد خرید 🛒 <span id="cartCount">0</span></a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>دنیایی از کتاب‌ها، فقط با یک کلیک</h1>
+<p>کتاب مورد علاقه‌ات را پیدا کن و وارد دنیای تازه‌ای شو.</p>
+</section>
+
+<main>
+<section id="store">
+<h2 class="section-title">:books: فروشگاه کتاب</h2>
+
+<div class="tools">
+<input id="search" type="search" placeholder="نام کتاب یا نویسنده را بنویس...">
+
+<select id="category">
+<option value="all">همه دسته‌ها</option>
+<option value="داستان">داستان و رمان</option>
+<option value="علمی">علمی</option>
+<option value="روانشناسی">روانشناسی</option>
+<option value="تاریخی">تاریخی</option>
+</select>
+
+<select id="sort">
+<option value="default">مرتب‌سازی پیش‌فرض</option>
+<option value="cheap">ارزان‌ترین</option>
+<option value="expensive">گران‌ترین</option>
+<option value="rating">بالاترین امتیاز</option>
+</select>
+</div>
+
+<div class="books" id="bookList"></div>
+</section>
+
+<section class="panel" id="cart">
+<h2 class="section-title">🛒 سبد خرید</h2>
+<div id="cartItems">سبد خرید شما خالی است.</div>
+<p class="price" id="total">مجموع: ۰ تومان</p>
+<button class="gold-btn" id="checkout">ثبت سفارش آزمایشی</button>
+</section>
+
+<section class="panel" id="favorites">
+<h2 class="section-title">:heart: علاقه‌مندی‌ها</h2>
+<div id="favoriteItems">هنوز کتابی اضافه نکرده‌اید.</div>
+</section>
+
+<section class="panel" id="about">
+<h2 class="section-title">درباره BOOKORA</h2>
+<p>BOOKORA یک فروشگاه اینترنتی کتاب با هدف دسترسی آسان به دنیای مطالعه است. اینجا می‌توانی کتاب‌ها را جست‌وجو کنی، اطلاعاتشان را ببینی و به علاقه‌مندی‌هایت اضافه کنی.</p>
+</section>
+</main>
+
+<div class="modal" id="detailsModal">
+<div class="modal-content">
+<button class="close" id="closeDetails">بستن ✕</button>
+<div id="detailsContent"></div>
+</div>
+</div>
+
+<footer>
+<p>BOOKORA :copyright: 2026</p>
+<p>ساخته شده با HTML، CSS و JavaScript</p>
+</footer>
+<script>
+const books = [
+{id:1,title:"شازده کوچولو",author:"آنتوان دو سنت اگزوپری",category:"داستان",price:180000,rating:4.9,year:1943,desc:"داستانی خیال‌انگیز درباره دوستی، عشق و معنای زندگی."},
+{id:2,title:"ملت عشق",author:"الیف شافاک",category:"داستان",price:290000,rating:4.8,year:2009,desc:"رمانی درباره عشق، تحول و جست‌وجوی معنای زندگی."},
+{id:3,title:"انسان در جست‌وجوی معنا",author:"ویکتور فرانکل",category:"روانشناسی",price:220000,rating:4.9,year:1946,desc:"نگاهی عمیق به معنای زندگی و امید."},
+{id:4,title:"تاریخ جهان",author:"ارنست گامبریچ",category:"تاریخی",price:350000,rating:4.7,year:1935,desc:"مروری جذاب بر رویدادهای مهم تاریخ جهان."},
+{id:5,title:"جهان در پوست گردو",author:"استیون هاوکینگ",category:"علمی",price:310000,rating:4.8,year:2001,desc:"سفری ساده و جذاب به دنیای فیزیک و کیهان."},
+{id:6,title:"دنیای سوفی",author:"یوستین گردر",category:"داستان",price:280000,rating:4.8,year:1991,desc:"رمانی جذاب درباره تاریخ فلسفه."},
+{id:7,title:"اثر مرکب",author:"دارن هاردی",category:"روانشناسی",price:195000,rating:4.6,year:2010,desc:"درباره تأثیر انتخاب‌های کوچک در موفقیت."},
+{id:8,title:"زیست‌شناسی عمومی",author:"هلن کرتیس",category:"علمی",price:420000,rating:4.7,year:2002,desc:"آشنایی با مفاهیم پایه زیست‌شناسی."},
+{id:9,title:"بینوایان",author:"ویکتور هوگو",category:"داستان",price:390000,rating:4.9,year:1862,desc:"رمانی ماندگار درباره عدالت، مهربانی و انسانیت."},
+{id:10,title:"کیمیاگر",author:"پائولو کوئیلو",category:"داستان",price:210000,rating:4.7,year:1988,desc:"داستان سفر پسری برای پیدا کردن رؤیای خود."}
+];
+
+let cart = [];
+let favorites = [];
+
+const bookList = document.getElementById("bookList");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const sort = document.getElementById("sort");
+
+function normalize(value){
+return String(value)
+.toLowerCase()
+.replace(/ي/g,"ی")
+.replace(/ك/g,"ک")
+.replace(/\s+/g," ")
+.trim();
+}
+
+function formatPrice(price){
+return price.toLocaleString("fa-IR") + " تومان";
+}
+function renderBooks(){
+let result = books.filter(book=>{
+const term = normalize(search.value);
+const matchesText =
+normalize(book.title).includes(term) ||
+normalize(book.author).includes(term);
+
+const matchesCategory =
+category.value === "all" ||
+book.category === category.value;
+
+return matchesText && matchesCategory;
+});
+
+if(sort.value === "cheap"){
+result.sort((a,b)=>a.price-b.price);
+}
+if(sort.value === "expensive"){
+result.sort((a,b)=>b.price-a.price);
+}
+if(sort.value === "rating"){
+result.sort((a,b)=>b.rating-a.rating);
+}
+
+bookList.innerHTML = "";
+
+if(result.length === 0){
+bookList.innerHTML = '<div class="empty">کتابی با این مشخصات پیدا نشد.</div>';
+return;
+}
+
+result.forEach(book=>{
+const card = document.createElement("article");
+card.className = "book";
+
+const cover = document.createElement("div");
+cover.className = "cover";
+cover.textContent = book.title;
+
+const title = document.createElement("h3");
+title.textContent = book.title;
+
+const author = document.createElement("p");
+author.className = "author";
+author.textContent = "نویسنده: " + book.author;
+
+const price = document.createElement("p");
+price.className = "price";
+price.textContent = formatPrice(book.price);
+
+const rating = document.createElement("p");
+rating.className = "small";
+rating.textContent = ":star: امتیاز: " + book.rating;
+
+const actions = document.createElement("div");
+actions.className = "actions";
+
+const details = document.createElement("button");
+details.className = "dark-btn";
+details.textContent = "جزئیات";
+details.addEventListener("click",()=>showDetails(book.id));
+
+const add = document.createElement("button");
+add.className = "gold-btn";
+add.textContent = "افزودن به سبد";
+add.addEventListener("click",()=>addToCart(book.id));
+
+const favorite = document.createElement("button");
+favorite.className = "dark-btn";
+favorite.textContent = favorites.includes(book.id) ? ":heart:" : "♡";
+favorite.addEventListener("click",()=>toggleFavorite(book.id));
+
+actions.append(details,add,favorite);
+card.append(cover,title,author,price,rating,actions);
+bookList.appendChild(card);
+});
+}
+
+function showDetails(id){
+const book = books.find(item=>item.id===id);
+document.getElementById("detailsContent").innerHTML = 
+<h2>${book.title}</h2>
+<p>نویسنده: ${book.author}</p>
+<p>دسته‌بندی: ${book.category}</p>
+<p>سال انتشار: ${book.year}</p>
+<p>امتیاز: ⭐ ${book.rating}</p>
+<p class="price">${formatPrice(book.price)}</p>
+<p>${book.desc}</p>
+;
+document.getElementById("detailsModal").classList.add("show");
+}
+document.getElementById("closeDetails").addEventListener("click",()=>{
+document.getElementById("detailsModal").classList.remove("show");
+});
+
+document.getElementById("detailsModal").addEventListener("click",event=>{
+if(event.target.id==="detailsModal"){
+event.currentTarget.classList.remove("show");
+}
+});
+
+function addToCart(id){
+const book = books.find(item=>item.id===id);
+cart.push(book);
+renderCart();
+alert("کتاب به سبد خرید اضافه شد.");
+}
+
+function removeFromCart(index){
+cart.splice(index,1);
+renderCart();
+}
+
+function renderCart(){
+const area = document.getElementById("cartItems");
+document.getElementById("cartCount").textContent = cart.length;
+
+if(cart.length===0){
+area.textContent = "سبد خرید شما خالی است.";
+document.getElementById("total").textContent = "مجموع: ۰ تومان";
+return;
+}
+
+area.innerHTML = "";
+let total = 0;
+
+cart.forEach((book,index)=>{
+total += book.price;
+
+const item = document.createElement("div");
+item.className = "cart-item";
+
+const name = document.createElement("span");
+name.textContent = book.title + " — " + formatPrice(book.price);
+
+const remove = document.createElement("button");
+remove.className = "dark-btn";
+remove.textContent = "حذف";
+remove.addEventListener("click",()=>removeFromCart(index));
+
+item.append(name,remove);
+area.appendChild(item);
+});
+
+document.getElementById("total").textContent = "مجموع: " + formatPrice(total);
+}
+
+function toggleFavorite(id){
+if(favorites.includes(id)){
+favorites = favorites.filter(item=>item!==id);
+}else{
+favorites.push(id);
+}
+renderBooks();
+renderFavorites();
+}
+
+function renderFavorites(){
+const area = document.getElementById("favoriteItems");
+area.innerHTML = "";
+
+if(favorites.length===0){
+area.textContent = "هنوز کتابی اضافه نکرده‌اید.";
+return;
+}
+
+favorites.forEach(id=>{
+const book = books.find(item=>item.id===id);
+const item = document.createElement("div");
+item.className = "cart-item";
+item.textContent = book.title + " — " + book.author;
+area.appendChild(item);
+});
+}
+search.addEventListener("input",renderBooks);
+category.addEventListener("change",renderBooks);
+sort.addEventListener("change",renderBooks);
+
+document.getElementById("checkout").addEventListener("click",()=>{
+if(cart.length===0){
+alert("سبد خرید شما خالی است.");
+return;
+}
+alert("این یک فروشگاه آزمایشی است و پرداخت واقعی انجام نمی‌شود.");
+});
+
+renderBooks();
+renderCart();
+renderFavorites();
+
+</script>
+</body>
+</html>
+
